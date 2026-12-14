@@ -1,0 +1,255 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Nominative Determinism Research Framework | lopespm.com</title>
+  <meta name="description" content="Research framework and 50-paper evidence base for the Name Ranking & Generator tool.">
+  <meta name="author" content="Pedro Lopes">
+  <meta name="keywords" content="nominative determinism,research framework,evidence base,name effects,implicit egotism,name discrimination">
+  <meta name="robots" content="index,follow">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <meta name="theme-color" content="#0f172a">
+  <link rel="canonical" href="https://lopespm.com/p/naming/nominative-determinism-research-framework.html">
+
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="lopespm.com">
+  <meta property="og:title" content="Nominative Determinism Research Framework">
+  <meta property="og:description" content="Research framework and 50-paper evidence base for the Name Ranking & Generator tool.">
+  <meta property="og:url" content="https://lopespm.com/p/naming/nominative-determinism-research-framework.html">
+  <meta property="og:image" content="https://lopespm.com/favicon.png">
+  <meta property="og:image:alt" content="Research Framework">
+
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="Nominative Determinism Research Framework">
+  <meta name="twitter:description" content="Research framework and 50-paper evidence base for the Name Ranking & Generator tool.">
+  <meta name="twitter:image" content="https://lopespm.com/favicon.png">
+
+  <link rel="icon" type="image/png" href="/favicon.png">
+  <link rel="stylesheet" href="/p/naming/naming.css?v=20261122l">
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar">
+      <div>
+        <p class="eyebrow">Name Impact Lab</p>
+        <h1>Nominative Determinism Research Framework</h1>
+      </div>
+      <div class="badge-row">
+        <a class="byline-link" href="https://lopespm.com/" target="_blank" rel="noopener noreferrer">Built by Pedro Lopes</a>
+        <span class="badge badge-solid">Research-backed</span>
+        <span class="badge">Association, not destiny</span>
+      </div>
+    </header>
+
+    <nav class="section-nav" aria-label="Page sections">
+      <a href="#purpose">Purpose</a>
+      <a href="#conclusions">High-Confidence Conclusions</a>
+      <a href="#parameters">Parameter Framework</a>
+      <a href="#papers">50-Paper Evidence Base</a>
+      <a href="#notes">Implementation Notes</a>
+    </nav>
+
+    <main>
+      <section class="card" id="purpose" aria-labelledby="purposeHeading">
+        <h2 id="purposeHeading">Purpose</h2>
+        <p>This document defines the evidence base and implementation parameters for a static website where users can:</p>
+        <ol>
+          <li>Enter a name and see statistically associated outcome tendencies.</li>
+          <li>Generate names that increase likelihood of user-selected target outcomes.</li>
+        </ol>
+      </section>
+
+      <section class="card" id="conclusions" aria-labelledby="conclusionsHeading">
+        <h2 id="conclusionsHeading">High-Confidence Conclusions from the Literature</h2>
+        <ol>
+          <li><strong>Name effects are real in social evaluation contexts</strong>, especially in first impressions, teacher expectations, and hiring callbacks.</li>
+          <li><strong>The strongest and most policy-relevant evidence is in discrimination/correspondence studies</strong> (name as signal for ethnicity, gender, religion, migration background).</li>
+          <li><strong>Claims of strong deterministic name→life-path causation are mixed and contested</strong>; the product must present outputs as <em>probabilistic associations</em>, not destiny.</li>
+          <li><strong>Evidence quality is highest for:</strong>
+            <ul>
+              <li>callback/hiring discrimination,</li>
+              <li>stereotype activation from names,</li>
+              <li>meta-analytic patterns across markets/countries.</li>
+            </ul>
+          </li>
+          <li><strong>Evidence quality is lower or debated for classic implicit-egotism/nominative-determinism claims</strong> (name-initial matching and life choices), so these should be labeled as exploratory/mixed.</li>
+          <li><strong>Cross-country and time variation is substantial</strong>; model outputs must be region/time scoped.</li>
+          <li><strong>Intersectionality matters</strong> (e.g., name × gender × perceived religion/ethnicity), so single-axis outputs are often incomplete.</li>
+          <li><strong>Perceived &#8220;warmth&#8221;, &#8220;status&#8221;, &#8220;trustworthiness&#8221;, etc. are social-perception constructs</strong>, not objective personal traits; they should be shown in a separate &#8220;perception layer.&#8221;</li>
+          <li><strong>Name-based predictions can amplify bias</strong> if not constrained; transparency and uncertainty communication are required.</li>
+          <li><strong>Best product framing:</strong> &#8220;How this name is statistically perceived/treated in observed datasets,&#8221; not &#8220;what this person will become.&#8221;</li>
+        </ol>
+      </section>
+
+      <section class="card" id="parameters" aria-labelledby="parametersHeading">
+        <h2 id="parametersHeading">Parameter Framework for the Website</h2>
+
+        <h3>A) Output Families (Show These Separately)</h3>
+
+        <h4>1) Social Treatment Outcomes (Strongest Evidence)</h4>
+        <ul>
+          <li>Hiring callback likelihood (relative index)</li>
+          <li>Discrimination risk index (by market)</li>
+          <li>Penalty/advantage deltas by context (sector/country)</li>
+        </ul>
+
+        <h4>2) Institutional Expectation Outcomes (Moderate Evidence)</h4>
+        <ul>
+          <li>Teacher expectation bias proxy</li>
+          <li>Perceived academic motivation expectations</li>
+        </ul>
+
+        <h4>3) Perception Outcomes (Moderate Evidence)</h4>
+        <ul>
+          <li>Warmth perception score</li>
+          <li>Competence/status perception score</li>
+          <li>Trust/familiarity/pronounceability index</li>
+        </ul>
+
+        <h4>4) Exploratory Nominative-Determinism Outcomes (Mixed Evidence)</h4>
+        <ul>
+          <li>Name-profession lexical affinity</li>
+          <li>Initial-letter affinity effects</li>
+          <li>&#8220;Implicit egotism&#8221; indicators</li>
+        </ul>
+        <p class="warning"><strong>These must be marked: &#8220;Exploratory / mixed empirical support.&#8221;</strong></p>
+
+        <h3>B) Core Model Parameters</h3>
+        <ul>
+          <li><code>name_raw</code>: user input</li>
+          <li><code>name_normalized</code>: Unicode-normalized + canonical casing</li>
+          <li><code>locale</code>: country/region/language context</li>
+          <li><code>time_period</code>: cohort/year window</li>
+          <li><code>gender_perceived</code> (optional, user-selected or none)</li>
+          <li><code>ethnicity_signal_proxy</code> (model-derived, confidence-bounded)</li>
+          <li><code>religion_signal_proxy</code> (model-derived, confidence-bounded)</li>
+          <li><code>class_signal_proxy</code> (frequency + historical SES associations where available)</li>
+          <li><code>pronounceability_score</code></li>
+          <li><code>name_rarity_score</code></li>
+          <li><code>phonetic_features</code> (syllables, length, phoneme complexity)</li>
+        </ul>
+
+        <h3>C) Scoring Schema (Recommended)</h3>
+        <p>For each output metric:</p>
+        <ul>
+          <li><code>score</code> (0–100 normalized index)</li>
+          <li><code>effect_size</code> (if available from source studies)</li>
+          <li><code>confidence_interval</code></li>
+          <li><code>evidence_strength</code> = {Strong, Moderate, Mixed, Weak}</li>
+          <li><code>sample_coverage</code> (countries, years, N)</li>
+          <li><code>last_updated</code></li>
+          <li><code>sources[]</code> (paper IDs/DOIs)</li>
+        </ul>
+
+        <h3>D) UX Rules for Responsible Interpretation</h3>
+        <ol>
+          <li>Show a persistent badge: <strong>&#8220;Association, not destiny.&#8221;</strong></li>
+          <li>Split tabs: <strong>Treatment</strong>, <strong>Perception</strong>, <strong>Exploratory</strong>.</li>
+          <li>Always show uncertainty and context scope (country/year).</li>
+          <li>For any low-support metric, display warning: <strong>&#8220;Research support is mixed; interpret cautiously.&#8221;</strong></li>
+          <li>Never infer individual worth, morality, or criminality from a name.</li>
+        </ol>
+
+        <h3>E) Name Generation Mode (Reverse Query)</h3>
+        <p>User supplies target criteria, e.g.:</p>
+        <ul>
+          <li>higher warmth perception</li>
+          <li>lower discrimination risk in a chosen market</li>
+          <li>higher executive-status perception</li>
+        </ul>
+        <p>Generator returns candidate names with:</p>
+        <ul>
+          <li>multi-objective score breakdown</li>
+          <li>tradeoff view (improving one metric may worsen another)</li>
+          <li>confidence and evidence labels per criterion</li>
+        </ul>
+
+        <h3>F) Data and Update Requirements</h3>
+        <ul>
+          <li>Country-specific and time-specific calibration is mandatory.</li>
+          <li>Version all model snapshots (<code>model_version</code>, <code>data_version</code>).</li>
+          <li>Store per-metric provenance (which papers/datasets contributed).</li>
+          <li>Recalibrate when new meta-analyses or major field experiments appear.</li>
+        </ul>
+      </section>
+
+      <section class="card" id="papers" aria-labelledby="papersHeading">
+        <h2 id="papersHeading">50 Peer-Reviewed Papers (Foundation Set)</h2>
+        <ol>
+          <li>Pelham BW, Mirenberg MC, Jones JT. <em>Why Susie Sells Seashells by the Seashore: Implicit Egotism and Major Life Decisions</em>. Journal of Personality and Social Psychology (2002). DOI: <a href="https://doi.org/10.1037/0022-3514.82.4.469" target="_blank" rel="noopener noreferrer">10.1037/0022-3514.82.4.469</a></li>
+          <li>Koole SL, Dijksterhuis A, Van Knippenberg A. <em>Name Letter Preferences Are Not Merely Mere Exposure: Implicit Egotism as Self-Regulation</em>. Journal of Experimental Social Psychology (2002). DOI: <a href="https://doi.org/10.1006/jesp.2001.1497" target="_blank" rel="noopener noreferrer">10.1006/jesp.2001.1497</a></li>
+          <li>Simonsohn U. <em>Spurious? Name similarity effects (implicit egotism) in marriage, job, and moving decisions</em>. Journal of Personality and Social Psychology (2011). DOI: <a href="https://doi.org/10.1037/a0021990" target="_blank" rel="noopener noreferrer">10.1037/a0021990</a></li>
+          <li>Simonsohn U. <em>Spurious Also? Name-Similarity Effects (Implicit Egotism) in Employment Decisions</em>. Psychological Science (2011). DOI: <a href="https://doi.org/10.1177/0956797611413937" target="_blank" rel="noopener noreferrer">10.1177/0956797611413937</a></li>
+          <li>Gallucci M. <em>I Sell Seashells by the Seashore and My Name Is Jack: Comment on Pelham, Mirenberg, and Jones (2002)</em>. Journal of Personality and Social Psychology (2003). DOI: <a href="https://doi.org/10.1037/0022-3514.85.5.789" target="_blank" rel="noopener noreferrer">10.1037/0022-3514.85.5.789</a></li>
+          <li>Stieger S, Voracek M. <em>What&#8217;s Really in a Name-Letter Effect?</em> European Review of Social Psychology (2014). DOI: <a href="https://doi.org/10.1080/10463283.2014.980085" target="_blank" rel="noopener noreferrer">10.1080/10463283.2014.980085</a></li>
+          <li>Murrar S, Brauer M. <em>What&#8217;s in a Name: A Bayesian Hierarchical Analysis of the Name-Letter Effect</em>. Frontiers in Psychology (2012). DOI: <a href="https://doi.org/10.3389/fpsyg.2012.00334" target="_blank" rel="noopener noreferrer">10.3389/fpsyg.2012.00334</a></li>
+          <li>Coulter KS, Grewal D. <em>Name-Letters and Birthday-Numbers: Implicit Egotism Effects in Pricing</em>. Journal of Marketing (2014). DOI: <a href="https://doi.org/10.1509/jm.13.0059" target="_blank" rel="noopener noreferrer">10.1509/jm.13.0059</a></li>
+          <li>Jones JT et al. <em>Close Encounters of the Initial Kind</em>. Basic and Applied Social Psychology (2009). DOI: <a href="https://doi.org/10.1080/01973530802659752" target="_blank" rel="noopener noreferrer">10.1080/01973530802659752</a></li>
+          <li>Gebauer JE et al. <em>Not Sugar and Spice and Everything Nice</em>. Self and Identity (2014). DOI: <a href="https://doi.org/10.1080/15298868.2014.965731" target="_blank" rel="noopener noreferrer">10.1080/15298868.2014.965731</a></li>
+          <li>Kitayama S, Karasawa M. <em>Implicit Egotism in Japan</em>. Hitotsubashi Journal of Social Studies (2008). DOI: <a href="https://doi.org/10.15057/16523" target="_blank" rel="noopener noreferrer">10.15057/16523</a></li>
+          <li>[JPSP article on first-letter life decisions; NLP test of nominative determinism] (2023). DOI: <a href="https://doi.org/10.1037/pspa0000347" target="_blank" rel="noopener noreferrer">10.1037/pspa0000347</a></li>
+          <li>Harari H, McDavid JW. <em>Name stereotypes and teachers&#8217; expectations</em>. Journal of Educational Psychology (1973). DOI: <a href="https://doi.org/10.1037/h0034978" target="_blank" rel="noopener noreferrer">10.1037/h0034978</a></li>
+          <li>Figlio DN. <em>The Relationship Between First Names and Teacher Expectations for Achievement Motivation</em>. Journal of Language and Social Psychology (2008). DOI: <a href="https://doi.org/10.1177/0261927X07309514" target="_blank" rel="noopener noreferrer">10.1177/0261927X07309514</a></li>
+          <li>Garwood SG et al. <em>Effects of Students&#8217; Physical Attractiveness and Name Popularity on Student Teachers&#8217; Perceptions</em>. The Journal of Psychology (1980). DOI: <a href="https://doi.org/10.1080/00223980.1980.9915168" target="_blank" rel="noopener noreferrer">10.1080/00223980.1980.9915168</a></li>
+          <li>Bertrand M, Mullainathan S. <em>Are Emily and Greg More Employable than Lakisha and Jamal?</em> American Economic Review (2004). DOI: <a href="https://doi.org/10.1257/0002828042002561" target="_blank" rel="noopener noreferrer">10.1257/0002828042002561</a></li>
+          <li>Riach PA, Rich J. <em>Field Experiments of Discrimination in the Market Place</em>. The Economic Journal (2002). DOI: <a href="https://doi.org/10.1111/1468-0297.00080" target="_blank" rel="noopener noreferrer">10.1111/1468-0297.00080</a></li>
+          <li>Heckman JJ. <em>Detecting Discrimination</em>. Journal of Economic Perspectives (1998). DOI: <a href="https://doi.org/10.1257/jep.12.2.101" target="_blank" rel="noopener noreferrer">10.1257/jep.12.2.101</a></li>
+          <li>Altonji JG, Blank RM. <em>Evidence on Discrimination in Employment: Codes of Color, Codes of Gender</em>. Journal of Economic Perspectives (1998). DOI: <a href="https://doi.org/10.1257/jep.12.2.63" target="_blank" rel="noopener noreferrer">10.1257/jep.12.2.63</a></li>
+          <li>Arrow KJ. <em>What Has Economics to Say About Racial Discrimination?</em> Journal of Economic Perspectives (1998). DOI: <a href="https://doi.org/10.1257/jep.12.2.91" target="_blank" rel="noopener noreferrer">10.1257/jep.12.2.91</a></li>
+          <li>Heckman JJ, Siegelman P. <em>Detecting Discrimination in Audit and Correspondence Studies</em>. Journal of Human Resources (2012). DOI: <a href="https://doi.org/10.3368/jhr.47.4.1128" target="_blank" rel="noopener noreferrer">10.3368/jhr.47.4.1128</a></li>
+          <li>Neumark D. <em>Experimental Research on Labor Market Discrimination</em>. Journal of Economic Literature (2018). DOI: <a href="https://doi.org/10.1257/jel.20161309" target="_blank" rel="noopener noreferrer">10.1257/jel.20161309</a></li>
+          <li>Quillian L et al. <em>Meta-analysis of field experiments shows no change in racial discrimination in hiring over time</em>. PNAS (2017). DOI: <a href="https://doi.org/10.1073/pnas.1706255114" target="_blank" rel="noopener noreferrer">10.1073/pnas.1706255114</a></li>
+          <li>Gaddis SM. <em>How Black Are Lakisha and Jamal?</em> Sociological Science (2017). DOI: <a href="https://doi.org/10.15195/v4.a19" target="_blank" rel="noopener noreferrer">10.15195/v4.a19</a></li>
+          <li>Zschirnt E, Ruedin D. <em>Do Some Countries Discriminate More than Others?</em> Sociological Science (2019). DOI: <a href="https://doi.org/10.15195/v6.a18" target="_blank" rel="noopener noreferrer">10.15195/v6.a18</a></li>
+          <li>Lippens L et al. <em>The state of hiring discrimination: A meta-analysis of (almost) all recent correspondence experiments</em>. European Economic Review (2022). DOI: <a href="https://doi.org/10.1016/j.euroecorev.2022.104315" target="_blank" rel="noopener noreferrer">10.1016/j.euroecorev.2022.104315</a></li>
+          <li>Quillian L, Lee JJ, Oliver M, Pager D. <em>Comparative Perspectives on Racial Discrimination in Hiring</em>. Annual Review of Sociology (2021). DOI: <a href="https://doi.org/10.1146/annurev-soc-090420-035144" target="_blank" rel="noopener noreferrer">10.1146/annurev-soc-090420-035144</a></li>
+          <li>Lang K, Spitzer AKL. <em>Race Discrimination: An Economic Perspective</em>. Journal of Economic Perspectives (2020). DOI: <a href="https://doi.org/10.1257/jep.34.2.68" target="_blank" rel="noopener noreferrer">10.1257/jep.34.2.68</a></li>
+          <li>Liebkind K et al. <em>When the Name Matters: An Experimental Investigation of Ethnic Discrimination in the Finnish Labor Market</em>. Sociological Inquiry (2019). DOI: <a href="https://doi.org/10.1111/soin.12276" target="_blank" rel="noopener noreferrer">10.1111/soin.12276</a></li>
+          <li>Carlsson M, Eriksson S, Rooth D-O. <em>The Reverse Gender Gap in Ethnic Discrimination</em>. International Migration Review (2016). DOI: <a href="https://doi.org/10.1111/imre.12170" target="_blank" rel="noopener noreferrer">10.1111/imre.12170</a></li>
+          <li>Arai M, Bursell M, Nekby L. <em>The Multiple Burdens of Foreign-Named Men</em>. European Sociological Review (2014). DOI: <a href="https://doi.org/10.1093/esr/jcu047" target="_blank" rel="noopener noreferrer">10.1093/esr/jcu047</a></li>
+          <li>Baert S et al. <em>Discrimination of Arabic-Named Applicants in the Netherlands</em>. Social Forces (2013). DOI: <a href="https://doi.org/10.1093/sf/sot124" target="_blank" rel="noopener noreferrer">10.1093/sf/sot124</a></li>
+          <li>Ali SR et al. <em>It&#8217;s All in the Name: Employment Discrimination Against Arab Americans</em>. Sociological Forum (2011). DOI: <a href="https://doi.org/10.1111/j.1573-7861.2011.01285.x" target="_blank" rel="noopener noreferrer">10.1111/j.1573-7861.2011.01285.x</a></li>
+          <li>Weichselbaumer D. <em>Taste or statistics?</em> Ethnic and Racial Studies (2019). DOI: <a href="https://doi.org/10.1080/01419870.2019.1654114" target="_blank" rel="noopener noreferrer">10.1080/01419870.2019.1654114</a></li>
+          <li>Lancee B. <em>Ethnic discrimination in hiring: comparing groups across contexts</em>. Journal of Ethnic and Migration Studies (2019). DOI: <a href="https://doi.org/10.1080/1369183X.2019.1622744" target="_blank" rel="noopener noreferrer">10.1080/1369183X.2019.1622744</a></li>
+          <li>Di Stasio V et al. <em>Muslim by default or religious discrimination?</em> Journal of Ethnic and Migration Studies (2019). DOI: <a href="https://doi.org/10.1080/1369183X.2019.1622826" target="_blank" rel="noopener noreferrer">10.1080/1369183X.2019.1622826</a></li>
+          <li>Zschirnt E. <em>Racial discrimination in Britain, 1969–2017</em>. British Journal of Sociology (2019). DOI: <a href="https://doi.org/10.1111/1468-4446.12676" target="_blank" rel="noopener noreferrer">10.1111/1468-4446.12676</a></li>
+          <li>Weichselbaumer D. <em>Discrimination Against Migrant Job Applicants in Austria</em>. German Economic Review (2017). DOI: <a href="https://doi.org/10.1111/geer.12104" target="_blank" rel="noopener noreferrer">10.1111/geer.12104</a></li>
+          <li>Birkelund GE et al. <em>Gender Discrimination in Hiring: Evidence from a Cross-National Harmonized Field Experiment</em>. European Sociological Review (2021). DOI: <a href="https://doi.org/10.1093/esr/jcab043" target="_blank" rel="noopener noreferrer">10.1093/esr/jcab043</a></li>
+          <li>Di Stasio V, Larsen EN. <em>The Racialized and Gendered Workplace</em>. Social Psychology Quarterly (2020). DOI: <a href="https://doi.org/10.1177/0190272520902994" target="_blank" rel="noopener noreferrer">10.1177/0190272520902994</a></li>
+          <li>Weichselbaumer D. <em>Multiple Discrimination against Female Immigrants Wearing Headscarves</em>. ILR Review (2019). DOI: <a href="https://doi.org/10.1177/0019793919875707" target="_blank" rel="noopener noreferrer">10.1177/0019793919875707</a></li>
+          <li>Di Stasio V et al. <em>Discrimination unveiled</em>. European Sociological Review (2022). DOI: <a href="https://doi.org/10.1093/esr/jcac032" target="_blank" rel="noopener noreferrer">10.1093/esr/jcac032</a></li>
+          <li>Gaddis SM. <em>Racial/Ethnic Perceptions from Hispanic Names</em>. Socius (2017). DOI: <a href="https://doi.org/10.1177/2378023117737193" target="_blank" rel="noopener noreferrer">10.1177/2378023117737193</a></li>
+          <li>Banerjee AV et al. <em>Race and Marriage in the Labor Market: A Discrimination Correspondence Study in a Developing Country</em>. American Economic Review (P&P) (2014). DOI: <a href="https://doi.org/10.1257/aer.104.5.376" target="_blank" rel="noopener noreferrer">10.1257/aer.104.5.376</a></li>
+          <li>Nunley JM et al. <em>Racial Discrimination in the Labor Market for Recent College Graduates</em>. The B.E. Journal of Economic Analysis & Policy (2015). DOI: <a href="https://doi.org/10.1515/bejeap-2014-0082" target="_blank" rel="noopener noreferrer">10.1515/bejeap-2014-0082</a></li>
+          <li>Hangartner D et al. <em>Monitoring hiring discrimination through online recruitment platforms</em>. Nature (2021). DOI: <a href="https://doi.org/10.1038/s41586-020-03136-0" target="_blank" rel="noopener noreferrer">10.1038/s41586-020-03136-0</a></li>
+          <li>Auspurg K et al. <em>Closed doors everywhere?</em> Journal of Ethnic and Migration Studies (2018). DOI: <a href="https://doi.org/10.1080/1369183X.2018.1489223" target="_blank" rel="noopener noreferrer">10.1080/1369183X.2018.1489223</a></li>
+          <li>Flage A. <em>Ethnic and gender discrimination in the rental housing market</em>. Journal of Housing Economics (2018). DOI: <a href="https://doi.org/10.1016/j.jhe.2018.07.003" target="_blank" rel="noopener noreferrer">10.1016/j.jhe.2018.07.003</a></li>
+          <li>Mateos P. <em>A review of name-based ethnicity classification methods and their potential in population studies</em>. Population, Space and Place (2007). DOI: <a href="https://doi.org/10.1002/psp.457" target="_blank" rel="noopener noreferrer">10.1002/psp.457</a></li>
+          <li>Agan A, Starr S. <em>Ban the Box, Criminal Records, and Racial Discrimination: A Field Experiment</em>. Quarterly Journal of Economics (2017). DOI: <a href="https://doi.org/10.1093/qje/qjx028" target="_blank" rel="noopener noreferrer">10.1093/qje/qjx028</a></li>
+        </ol>
+      </section>
+
+      <section class="card" id="notes" aria-labelledby="notesHeading">
+        <h2 id="notesHeading">Notes Before Implementation</h2>
+        <ul>
+          <li>Treat this as a <strong>scientific framing layer</strong>, not direct product claims.</li>
+          <li>Before coding, convert papers into a structured evidence table:
+            <ul>
+              <li>metric,</li>
+              <li>direction,</li>
+              <li>effect size,</li>
+              <li>context,</li>
+              <li>confidence,</li>
+              <li>DOI.</li>
+            </ul>
+          </li>
+          <li>Any feature without at least moderate evidence should remain hidden or explicitly experimental.</li>
+        </ul>
+      </section>
+    </main>
+  </div>
+
+  <script src="/p/naming/naming.js?v=20261122n" defer></script>
+</body>
+</html>

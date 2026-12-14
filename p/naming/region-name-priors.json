@@ -1,0 +1,27 @@
+{
+  "uk": [
+    "Oliver", "George", "Arthur", "Harry", "Noah", "Leo", "Jack", "Charlie", "Muhammad", "Oscar",
+    "Olivia", "Amelia", "Isla", "Ava", "Mia", "Ivy", "Lily", "Isabella", "Sophia", "Freya",
+    "Edward", "Henry", "Theodore", "James", "William", "Thomas", "Eleanor", "Florence", "Matilda", "Elsie"
+  ],
+  "us": [
+    "Liam", "Noah", "Oliver", "Elijah", "James", "William", "Benjamin", "Lucas", "Henry", "Theodore",
+    "Olivia", "Emma", "Charlotte", "Amelia", "Sophia", "Mia", "Isabella", "Ava", "Evelyn", "Luna",
+    "Jackson", "Mason", "Logan", "Ethan", "Aiden", "Harper", "Abigail", "Emily", "Ella", "Scarlett"
+  ],
+  "eu": [
+    "Luca", "Leon", "Mateo", "Noa", "Hugo", "Theo", "Finn", "Milan", "Jakob", "Nicolas",
+    "Sofia", "Emma", "Mila", "Lina", "Elena", "Lea", "Nora", "Clara", "Anna", "Eva",
+    "Louis", "Arthur", "Felix", "Jonas", "Daniel", "Julia", "Maria", "Elisa", "Greta", "Helena"
+  ],
+  "latam": [
+    "Santiago", "Mateo", "Sebastian", "Matias", "Nicolas", "Diego", "Emiliano", "Leonardo", "Thiago", "Gael",
+    "Valentina", "Camila", "Sofia", "Isabella", "Lucia", "Martina", "Valeria", "Renata", "Julieta", "Maria",
+    "Andres", "Javier", "Alejandro", "Gabriel", "Daniel", "Ana", "Fernanda", "Carolina", "Paula", "Elena"
+  ],
+  "apac": [
+    "Aarav", "Arjun", "Vihaan", "Ishan", "Rohan", "Kabir", "Aditya", "Haruto", "Ren", "Sora",
+    "Anaya", "Ananya", "Aisha", "Priya", "Mei", "Yuna", "Sakura", "Hana", "Aiko", "Nia",
+    "Jihoon", "Minho", "Jisoo", "Yuki", "Kenji", "Rin", "Kaito", "Riku", "Nori", "Kiran"
+  ]
+}
