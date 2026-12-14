@@ -1,0 +1,209 @@
+---
+layout: nil
+---
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Name Ranking & Generator | lopespm.com</title>
+  <meta name="description" content="Research-backed name ranking and generation tool with local fit and international portability insights for expecting parents.">
+  <meta name="author" content="Pedro Lopes">
+  <meta name="keywords" content="baby names,name generator,name ranking,nominative determinism,name outcomes,name portability">
+  <meta name="robots" content="index,follow,max-image-preview:large">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <meta name="theme-color" content="#0f172a">
+  <link rel="canonical" href="https://lopespm.com/p/naming/">
+
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="lopespm.com">
+  <meta property="og:title" content="Name Ranking & Generator">
+  <meta property="og:description" content="Explore research-backed name outcomes with local fit and global portability scoring.">
+  <meta property="og:url" content="https://lopespm.com/p/naming/">
+  <meta property="og:image" content="https://lopespm.com/favicon.png">
+  <meta property="og:image:alt" content="Name Ranking & Generator">
+
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="Name Ranking & Generator">
+  <meta name="twitter:description" content="Research-backed name ranking and generation tool for expecting parents.">
+  <meta name="twitter:image" content="https://lopespm.com/favicon.png">
+
+  <link rel="icon" type="image/png" href="/favicon.png">
+  <link rel="stylesheet" href="/p/naming/naming.css?v=20261122l">
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar">
+      <div>
+        <!--p class="eyebrow">Name Impact Lab</p-->
+        <h1>Name Ranking &amp; Generator</h1>
+      </div>
+      <div class="badge-row">
+        <a class="byline-link" href="https://lopespm.com/" target="_blank" rel="noopener noreferrer">Built by Pedro Lopes</a>
+        <a class="badge badge-solid" href="/p/naming/nominative-determinism-research-framework.html">Research-backed</a>
+      </div>
+    </header>
+
+    <main>
+      <section class="card mode-card" id="modeCard" aria-labelledby="modeHeading">
+        <!--h2 id="modeHeading">Mode</h2-->
+        <!--p class="helper">Use this to rank names you already have, or generate new options from your goals.</p-->
+
+        <div class="mode-grid" role="radiogroup" aria-label="Operation mode">
+          <label class="mode-option">
+            <input type="radio" name="mode" value="rank" checked>
+            <span>
+              <strong>Rank my existing names</strong>
+              <small>I already have candidate names and want a research-informed ranking.</small>
+            </span>
+          </label>
+          <label class="mode-option">
+            <input type="radio" name="mode" value="generate">
+            <span>
+              <strong>Generate new names for me</strong>
+              <small>I want suggestions optimized for the outcomes I care about.</small>
+            </span>
+          </label>
+        </div>
+
+        <section id="rankSection" class="mode-section">
+          <h3>Candidate names</h3>
+          <label class="stacked">Enter names separated by comma or new line
+            <textarea id="nameInput" rows="3" placeholder="Amelia, Sofia, Maya, Elena, Nora"></textarea>
+          </label>
+        </section>
+
+        <div class="controls-grid">
+          <label>Primary region
+            <select id="regionSelect">
+              <option value="uk">United Kingdom</option>
+              <option value="us">United States</option>
+              <option value="eu">European Union</option>
+              <option value="latam">LATAM</option>
+              <option value="apac">APAC</option>
+            </select>
+          </label>
+          <label>Mobility assumption
+            <select id="mobilitySelect">
+              <option value="low">Low global mobility</option>
+              <option value="medium" selected>Medium global mobility</option>
+              <option value="high">High global mobility</option>
+            </select>
+          </label>
+        </div>
+
+        <section id="generateSection" class="mode-section hidden" aria-hidden="true">
+          <h3>Generator setup</h3>
+          <p class="helper compact" id="datasetStatus">Loading local names dataset…</p>
+          <div class="controls-grid">
+            <label>Child sex (optional)
+              <select id="sexSelect">
+                <option value="any" selected>Any / Unisex</option>
+                <option value="girl">Girl</option>
+                <option value="boy">Boy</option>
+              </select>
+            </label>
+            <label>Style
+              <select id="styleSelect">
+                <option value="any" selected>Any</option>
+                <option value="classic">Classic</option>
+                <option value="modern">Modern</option>
+                <option value="unique">Unique</option>
+                <option value="international">International</option>
+              </select>
+            </label>
+            <label>Name length
+              <select id="lengthSelect">
+                <option value="any" selected>Any</option>
+                <option value="short">Short (3-4)</option>
+                <option value="medium">Medium (5-6)</option>
+                <option value="long">Long (7+)</option>
+              </select>
+            </label>
+            <label>Starts with (optional)
+              <input id="startsWithInput" type="text" maxlength="2" placeholder="e.g. M">
+            </label>
+            <label>Name contains (optional)
+              <input id="containsInput" type="text" placeholder="e.g. peter, sof">
+            </label>
+            <label>Avoid letters/sounds
+              <input id="avoidInput" type="text" placeholder="e.g. x,z,q">
+            </label>
+            <label>Names to generate
+              <select id="countSelect">
+                <option value="10">10</option>
+                <option value="25">25</option>
+                <option value="50" selected>50</option>
+                <option value="100">100</option>
+              </select>
+            </label>
+          </div>
+        </section>
+
+        <section class="weights-section" id="weightsSection" aria-labelledby="weightsHeading">
+          <h3 id="weightsHeading">Trait importance</h3>
+          <p class="helper compact">Generate mode only: choose how much each factor should influence suggested names.</p>
+          <div class="weights-grid" id="weightsGrid"></div>
+        </section>
+
+        <div class="cta-row">
+          <button id="runButton" class="btn-primary" type="button">Rank names</button>
+        </div>
+      </section>
+
+      <section class="card hidden" id="resultsCard" aria-labelledby="resultsHeading" aria-live="polite">
+        <div class="section-header">
+          <div>
+            <h2 id="resultsHeading">Results</h2>
+            <p class="result-subtitle" id="resultsSubtitle"></p>
+          </div>
+          <div class="result-actions">
+            <button type="button" id="rerunButton">Adjust weights</button>
+            <button type="button" id="regenerateButton">Regenerate</button>
+          </div>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Rank</th>
+                <th>Name</th>
+                <th>Overall</th>
+                <th>Local Fit</th>
+                <th>Global Portability</th>
+                <th>Fairness</th>
+                <th>Credibility</th>
+                <th>Warmth</th>
+                <th>Leadership</th>
+              </tr>
+            </thead>
+            <tbody id="resultsBody"></tbody>
+          </table>
+        </div>
+        <div class="detail-grid">
+          <article class="detail-card">
+            <h3>Selected name detail</h3>
+            <p id="detailSummary"></p>
+            <p id="detailConfidence"></p>
+            <details>
+              <summary>Why this result?</summary>
+              <ul id="detailDrivers"></ul>
+            </details>
+          </article>
+          <aside class="detail-card">
+            <h3>How to read</h3>
+            <ul class="legend">
+              <li><span class="badge strong">S</span> Strong evidence</li>
+              <li><span class="badge moderate">M</span> Moderate evidence</li>
+              <li><span class="badge mixed">X</span> Mixed evidence</li>
+            </ul>
+            <p>Scores estimate population-level treatment/perception patterns in context.</p>
+          </aside>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script src="/p/naming/naming.js?v=20261122n" defer></script>
+</body>
+</html>
