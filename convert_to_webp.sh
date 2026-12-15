@@ -4,7 +4,7 @@
 
 set -euo pipefail
 
-SEARCH_DIR="$(dirname "$0")/source/files/v_a_storehouse"
+SEARCH_DIR="$(dirname "$0")/source/files/sb_versus_update_beatmill"
 
 find "$SEARCH_DIR" -type f \( -iname "*.png" -o -iname "*.jpg" -o -iname "*.jpeg" \) | while IFS= read -r src; do
   basename=$(basename "$src")
