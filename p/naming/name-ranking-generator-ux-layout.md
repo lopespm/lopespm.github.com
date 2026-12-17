@@ -18,6 +18,9 @@
    - outcome weights,
    - side-by-side comparison,
    - shortlist/save flow.
+6. Mobile must not hide controls or score columns:
+   - forms stack to one column on narrow viewports,
+   - result rows collapse into labeled cards instead of horizontal clipping.
 
 ---
 
@@ -104,7 +107,7 @@
 | 2    | Nora   | 83      | 82        | 86                 | 78 (S)   | 80 (M)      | 79 (M) | 72 (X)         |
 | 3    | Maya   | 81      | 79        | 84                 | 72 (S)   | 75 (M)      | 88 (M) | 69 (X)         |
 +--------------------------------------------------------------------------------------------------------------+
-| [Compare selected] [Save shortlist] [Regenerate] [Adjust weights]                                           |
+| [Compare selected] [Save shortlist]                                                                        |
 +==============================================================================================================+
 
 +-------------------------------------------------------------+--------------------------------------------------+
