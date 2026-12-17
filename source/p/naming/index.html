@@ -6,41 +6,60 @@ layout: nil
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Name Ranking & Generator | lopespm.com</title>
-  <meta name="description" content="Research-backed name ranking and generation tool with local fit and international portability insights for expecting parents.">
+  <title>Name Ranking &amp; Generator | lopespm.com</title>
+  <meta name="description" content="Compare and generate names with research-informed scoring for local fit, global portability, fairness, credibility, warmth, and leadership perception signals.">
   <meta name="author" content="Pedro Lopes">
-  <meta name="keywords" content="baby names,name generator,name ranking,nominative determinism,name outcomes,name portability">
+  <meta name="keywords" content="baby names, name generator,name ranking,research-informed naming,name outcomes,name portability,name meaning insights">
   <meta name="robots" content="index,follow,max-image-preview:large">
   <meta name="referrer" content="strict-origin-when-cross-origin">
   <meta name="theme-color" content="#0f172a">
   <link rel="canonical" href="https://lopespm.com/p/naming/">
 
   <meta property="og:type" content="website">
+  <meta property="og:locale" content="en_US">
   <meta property="og:site_name" content="lopespm.com">
-  <meta property="og:title" content="Name Ranking & Generator">
-  <meta property="og:description" content="Explore research-backed name outcomes with local fit and global portability scoring.">
+  <meta property="og:title" content="Name Ranking &amp; Generator">
+  <meta property="og:description" content="Compare and generate names using research-informed scoring for local fit, portability, and perception outcomes.">
   <meta property="og:url" content="https://lopespm.com/p/naming/">
-  <meta property="og:image" content="https://lopespm.com/favicon.png">
-  <meta property="og:image:alt" content="Name Ranking & Generator">
+  <meta property="og:image" content="https://lopespm.com/p/naming/thumb.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Name Ranking and Generator">
 
-  <meta name="twitter:card" content="summary">
-  <meta name="twitter:title" content="Name Ranking & Generator">
-  <meta name="twitter:description" content="Research-backed name ranking and generation tool for expecting parents.">
-  <meta name="twitter:image" content="https://lopespm.com/favicon.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Name Ranking &amp; Generator">
+  <meta name="twitter:description" content="Compare and generate names using research-informed scoring for local fit, portability, and perception outcomes.">
+  <meta name="twitter:image" content="https://lopespm.com/p/naming/thumb.jpg">
+  <meta name="twitter:image:alt" content="Name Ranking and Generator">
 
-  <link rel="icon" type="image/png" href="/favicon.png">
-  <link rel="stylesheet" href="/p/naming/naming.css?v=20261122l">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "Name Ranking & Generator",
+    "url": "https://lopespm.com/p/naming/",
+    "description": "Research-backed name ranking and generation tool with local fit, global portability, and perception outcome scoring.",
+    "applicationCategory": "LifestyleApplication",
+    "operatingSystem": "Any",
+    "author": {
+      "@type": "Person",
+      "name": "Pedro Lopes"
+    }
+  }
+  </script>
+
+  <link rel="icon" type="image/svg+xml" href="/p/naming/favicon.svg?v=20261217a">
+  <link rel="stylesheet" href="/p/naming/naming.css?v=20261217h">
 </head>
 <body>
   <div class="app-shell">
     <header class="topbar">
       <div>
-        <!--p class="eyebrow">Name Impact Lab</p-->
         <h1>Name Ranking &amp; Generator</h1>
       </div>
       <div class="badge-row">
         <a class="byline-link" href="https://lopespm.com/" target="_blank" rel="noopener noreferrer">Built by Pedro Lopes</a>
-        <a class="badge badge-solid" href="/p/naming/nominative-determinism-research-framework.html">Research-backed</a>
+        <a class="badge badge-solid" href="/p/naming/research-informed.html">Research-informed</a>
       </div>
     </header>
 
@@ -53,28 +72,28 @@ layout: nil
           <label class="mode-option">
             <input type="radio" name="mode" value="rank" checked>
             <span>
-              <strong>Rank my existing names</strong>
+              <strong class="field-heading">Rank my existing names <span class="help-icon" tabindex="0" role="note" title="Scores and orders a list of names you provide using the selected region and fixed research-informed weights. Offensive and clearly non-name tokens are down-ranked by lexical sanity checks." aria-label="Scores and orders a list of names you provide using the selected region and fixed research-informed weights. Offensive and clearly non-name tokens are down-ranked by lexical sanity checks.">?</span></strong>
               <small>I already have candidate names and want a research-informed ranking.</small>
             </span>
           </label>
           <label class="mode-option">
             <input type="radio" name="mode" value="generate">
             <span>
-              <strong>Generate new names for me</strong>
+              <strong class="field-heading">Generate new names for me <span class="help-icon" tabindex="0" role="note" title="Builds a pool from the local dataset, applies your filters, then ranks the matches using the trait importance sliders." aria-label="Builds a pool from the local dataset, applies your filters, then ranks the matches using the trait importance sliders.">?</span></strong>
               <small>I want suggestions optimized for the outcomes I care about.</small>
             </span>
           </label>
         </div>
 
         <section id="rankSection" class="mode-section">
-          <h3>Candidate names</h3>
-          <label class="stacked">Enter names separated by comma or new line
-            <textarea id="nameInput" rows="3" placeholder="Amelia, Sofia, Maya, Elena, Nora"></textarea>
+          <h3 class="field-heading rank-field-heading">Candidate names <span class="help-icon" tabindex="0" role="note" title="Enter one or more names separated by commas or new lines. Duplicate entries are ignored, and each name is scored in the selected regional context." aria-label="Enter one or more names separated by commas or new lines. Duplicate entries are ignored, and each name is scored in the selected regional context.">?</span></h3>
+          <label class="stacked">
+            <textarea id="nameInput" rows="3" aria-label="Candidate names" placeholder="Amelia, Sofia, Maya, Elena, Nora"></textarea>
           </label>
         </section>
 
-        <div class="controls-grid">
-          <label>Primary region
+        <div class="controls-grid" id="rankContextControls">
+          <label><span class="field-heading">Primary region <span class="help-icon" tabindex="0" role="note" title="Sets the regional priors used for local fit, pronunciation, and the context for the population-level perception scores." aria-label="Sets the regional priors used for local fit, pronunciation, and the context for the population-level perception scores.">?</span></span>
             <select id="regionSelect">
               <option value="uk">United Kingdom</option>
               <option value="us">United States</option>
@@ -83,53 +102,19 @@ layout: nil
               <option value="apac">APAC</option>
             </select>
           </label>
-          <label>Mobility assumption
-            <select id="mobilitySelect">
-              <option value="low">Low global mobility</option>
-              <option value="medium" selected>Medium global mobility</option>
-              <option value="high">High global mobility</option>
-            </select>
-          </label>
         </div>
 
         <section id="generateSection" class="mode-section hidden" aria-hidden="true">
           <h3>Generator setup</h3>
-          <p class="helper compact" id="datasetStatus">Loading local names dataset…</p>
           <div class="controls-grid">
-            <label>Child sex (optional)
+            <label><span class="field-heading">Child sex (optional) <span class="help-icon" tabindex="0" role="note" title="Filters the dataset by its girl, boy, or unisex classification. Any / Unisex includes all three." aria-label="Filters the dataset by its girl, boy, or unisex classification. Any / Unisex includes all three.">?</span></span>
               <select id="sexSelect">
                 <option value="any" selected>Any / Unisex</option>
                 <option value="girl">Girl</option>
                 <option value="boy">Boy</option>
               </select>
             </label>
-            <label>Style
-              <select id="styleSelect">
-                <option value="any" selected>Any</option>
-                <option value="classic">Classic</option>
-                <option value="modern">Modern</option>
-                <option value="unique">Unique</option>
-                <option value="international">International</option>
-              </select>
-            </label>
-            <label>Name length
-              <select id="lengthSelect">
-                <option value="any" selected>Any</option>
-                <option value="short">Short (3-4)</option>
-                <option value="medium">Medium (5-6)</option>
-                <option value="long">Long (7+)</option>
-              </select>
-            </label>
-            <label>Starts with (optional)
-              <input id="startsWithInput" type="text" maxlength="2" placeholder="e.g. M">
-            </label>
-            <label>Name contains (optional)
-              <input id="containsInput" type="text" placeholder="e.g. peter, sof">
-            </label>
-            <label>Avoid letters/sounds
-              <input id="avoidInput" type="text" placeholder="e.g. x,z,q">
-            </label>
-            <label>Names to generate
+            <label><span class="field-heading">Names to generate <span class="help-icon" tabindex="0" role="note" title="Maximum number of names to return after filtering and ranking. Fewer names are shown when the filters leave a smaller pool." aria-label="Maximum number of names to return after filtering and ranking. Fewer names are shown when the filters leave a smaller pool.">?</span></span>
               <select id="countSelect">
                 <option value="10">10</option>
                 <option value="25">25</option>
@@ -137,12 +122,51 @@ layout: nil
                 <option value="100">100</option>
               </select>
             </label>
+            <label><span class="field-heading">Primary region <span class="help-icon" tabindex="0" role="note" title="Sets the regional priors used for local fit, pronunciation, and the context for the population-level perception scores." aria-label="Sets the regional priors used for local fit, pronunciation, and the context for the population-level perception scores.">?</span></span>
+              <select id="regionGenerateSelect">
+                <option value="uk">United Kingdom</option>
+                <option value="us">United States</option>
+                <option value="eu">European Union</option>
+                <option value="latam">LATAM</option>
+                <option value="apac">APAC</option>
+              </select>
+            </label>
           </div>
+          <details class="generator-advanced">
+            <summary>More filters</summary>
+            <div class="controls-grid">
+              <label><span class="field-heading">Style <span class="help-icon" tabindex="0" role="note" title="Uses broad editorial dataset tags: classic for established names, modern for newer favorites, unique for less-common names, and international for names used across multiple regions." aria-label="Uses broad editorial dataset tags for classic, modern, unique, or internationally used names.">?</span></span>
+                <select id="styleSelect">
+                  <option value="any" selected>Any</option>
+                  <option value="classic">Classic</option>
+                  <option value="modern">Modern</option>
+                  <option value="unique">Unique</option>
+                  <option value="international">International</option>
+                </select>
+              </label>
+              <label><span class="field-heading">Name length <span class="help-icon" tabindex="0" role="note" title="Filters by the character count of the written name: short is 3-4, medium is 5-6, and long is 7 or more." aria-label="Filters by written character count: short is 3 to 4, medium is 5 to 6, and long is 7 or more.">?</span></span>
+                <select id="lengthSelect">
+                  <option value="any" selected>Any</option>
+                  <option value="short">Short (3-4)</option>
+                  <option value="medium">Medium (5-6)</option>
+                  <option value="long">Long (7+)</option>
+                </select>
+              </label>
+              <label><span class="field-heading">Starts with (optional) <span class="help-icon" tabindex="0" role="note" title="Keeps names whose spelling starts with these one or two letters, ignoring case." aria-label="Keeps names whose spelling starts with these one or two letters, ignoring case.">?</span></span>
+                <input id="startsWithInput" type="text" maxlength="2" placeholder="e.g. M">
+              </label>
+              <label><span class="field-heading">Name contains (optional) <span class="help-icon" tabindex="0" role="note" title="Keeps names containing this exact sequence of letters anywhere in the name, ignoring case." aria-label="Keeps names containing this exact sequence of letters anywhere in the name, ignoring case.">?</span></span>
+                <input id="containsInput" type="text" placeholder="e.g. peter, sof">
+              </label>
+              <label><span class="field-heading">Avoid letters/sounds <span class="help-icon" tabindex="0" role="note" title="Excludes names containing any of the listed letters, regardless of separators or case. This is a spelling filter, not a phonetic analysis." aria-label="Excludes names containing any listed letter. This is a spelling filter, not phonetic analysis.">?</span></span>
+                <input id="avoidInput" type="text" placeholder="e.g. x,z,q">
+              </label>
+            </div>
+          </details>
         </section>
 
         <section class="weights-section" id="weightsSection" aria-labelledby="weightsHeading">
           <h3 id="weightsHeading">Trait importance</h3>
-          <p class="helper compact">Generate mode only: choose how much each factor should influence suggested names.</p>
           <div class="weights-grid" id="weightsGrid"></div>
         </section>
 
@@ -157,24 +181,23 @@ layout: nil
             <h2 id="resultsHeading">Results</h2>
             <p class="result-subtitle" id="resultsSubtitle"></p>
           </div>
-          <div class="result-actions">
-            <button type="button" id="rerunButton">Adjust weights</button>
-            <button type="button" id="regenerateButton">Regenerate</button>
-          </div>
         </div>
         <div class="table-wrap">
           <table>
+            <colgroup>
+              <col class="name-column">
+              <col span="7" class="numeric-column">
+            </colgroup>
             <thead>
               <tr>
-                <th>Rank</th>
-                <th>Name</th>
-                <th>Overall</th>
-                <th>Local Fit</th>
-                <th>Global Portability</th>
-                <th>Fairness</th>
-                <th>Credibility</th>
-                <th>Warmth</th>
-                <th>Leadership</th>
+                <th scope="col"><span class="column-title">Name <span class="help-icon" tabindex="0" role="note" title="The candidate as entered or a generated name that matched the selected filters." aria-label="The candidate as entered or a generated name that matched the selected filters.">?</span></span></th>
+                <th aria-sort="none" scope="col"><button class="sort-button" type="button" data-sort-key="overall" data-tooltip="Weighted score across the outcome traits. When all trait importance values are at V-Low, it is the unweighted average of all available traits."><span class="sort-label"><span class="column-title">Overall <span class="help-icon" aria-hidden="true">?</span></span></span></button></th>
+                <th aria-sort="none" scope="col"><button class="sort-button" type="button" data-sort-key="localFit" data-tooltip="Estimated fit in the selected region, combining pronunciation, familiarity, regional presence, warmth, credibility, and fairness signals."><span class="sort-label"><span class="column-title">Local Fit <span class="help-icon" aria-hidden="true">?</span></span></span></button></th>
+                <th aria-sort="none" scope="col"><button class="sort-button" type="button" data-sort-key="globalPortability" data-tooltip="Estimated ease of transferring the name across regions, combining international-use signals, pronunciation, phonetic ease, and the portability model."><span class="sort-label"><span class="column-title">Global Portability <span class="help-icon" aria-hidden="true">?</span></span></span></button></th>
+                <th aria-sort="none" scope="col"><button class="sort-button" type="button" data-sort-key="fairness" data-tooltip="Population-level proxy for lower name-related bias in treatment contexts; its S badge indicates comparatively strong evidence. It does not predict an individual's treatment."><span class="sort-label"><span class="column-title">Fairness <span class="help-icon" aria-hidden="true">?</span></span><span class="score-tag strong" title="Strong evidence">S</span></span></button></th>
+                <th aria-sort="none" scope="col"><button class="sort-button" type="button" data-sort-key="credibility" data-tooltip="Estimated professional-status and competence perception from name stereotypes; moderate evidence and highly context-dependent."><span class="sort-label"><span class="column-title">Credibility <span class="help-icon" aria-hidden="true">?</span></span><span class="score-tag moderate" title="Moderate evidence">M</span></span></button></th>
+                <th aria-sort="none" scope="col"><button class="sort-button" type="button" data-sort-key="warmth" data-tooltip="Estimated population-level warmth or likability perception associated with a name; moderate evidence, not an objective personal trait."><span class="sort-label"><span class="column-title">Warmth <span class="help-icon" aria-hidden="true">?</span></span><span class="score-tag moderate" title="Moderate evidence">M</span></span></button></th>
+                <th aria-sort="none" scope="col"><button class="sort-button" type="button" data-sort-key="leadership" data-tooltip="Exploratory proxy for leadership or executive perception, inferred from indirect signals. Mixed evidence and not a prediction of leadership ability."><span class="sort-label"><span class="column-title">Leadership <span class="help-icon" aria-hidden="true">?</span></span><span class="score-tag mixed" title="Mixed evidence">X</span></span></button></th>
               </tr>
             </thead>
             <tbody id="resultsBody"></tbody>
@@ -204,6 +227,6 @@ layout: nil
     </main>
   </div>
 
-  <script src="/p/naming/naming.js?v=20261122n" defer></script>
+  <script src="/p/naming/naming.js?v=20261217b" defer></script>
 </body>
 </html>

@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="Name generation favicon">
+  <rect x="4" y="4" width="56" height="56" rx="12" fill="#0f172a"/>
+  <path d="M18 47V17M18 17L38 47M38 47V17" stroke="#f8fafc" stroke-width="8" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+  <path d="M50 14v12M44 20h12" stroke="#22d3ee" stroke-width="6" stroke-linecap="round"/>
+</svg>
