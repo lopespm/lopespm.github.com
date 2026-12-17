@@ -511,7 +511,8 @@
 
   function detectLexicalSignals(clean) {
     const profanityAllowlist = new Set([
-      "rakshit"
+      "rakshit",
+      "dick"
     ]);
     const profanityFragments = [
       "shit",

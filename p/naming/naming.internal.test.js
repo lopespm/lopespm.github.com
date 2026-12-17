@@ -57,3 +57,11 @@ test("legitimate names that contain profanity substrings are not auto-flagged", 
   assert.ok(legitimate.metrics.leadership > offensive.metrics.leadership);
   assert.ok(legitimate.overall > offensive.overall);
 });
+
+test("legitimate names that match profanity tokens are not auto-flagged", () => {
+  const legitimate = score("dick");
+  const offensive = score("shithole");
+
+  assert.ok(legitimate.metrics.leadership > offensive.metrics.leadership);
+  assert.ok(legitimate.overall > offensive.overall);
+});
