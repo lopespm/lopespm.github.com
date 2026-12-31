@@ -59,6 +59,8 @@ button:focus-visible{outline:3px solid white}
 .dream{opacity:var(--dream)}
 #beyond{opacity:1;mix-blend-mode:normal;display:none}
 #depart{right:66px}
+#motion{right:118px;width:auto;padding:0 16px;border-radius:22px;background:#1a101bed;border:1px solid #dbab68;font:600 14px system-ui}
+#motion span{margin-right:7px;color:#ffc773}
 #depart:hover,button:hover{background:#71301be6}
 #depart[aria-pressed=true] svg{transform:rotate(90deg)}
 .intro{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
@@ -323,6 +325,7 @@ button:focus-visible{outline:3px solid white}
 <canvas id="grain" aria-hidden="true"></canvas>
 <button aria-label="Café sounds" aria-pressed="false"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 9h4l5-4v14l-5-4H3Z"/><path id="mute" d="M16 10l5 5m0-5-5 5"/><path id="waves" d="M16 8q4 4 0 8m3-11q7 7 0 14"/></svg></button>
 <button id="depart" title="Dream beyond the café (D)" aria-label="Dream beyond the café" aria-pressed="false"><svg width="26" height="22" viewBox="0 0 26 22" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M1 11Q13 -3 25 11Q13 25 1 11Z"/><circle cx="13" cy="11" r="4"/><path d="M13 1v3M5 3l2 3M21 3l-2 3"/></svg></button>
+<button id="motion" hidden><span aria-hidden="true">▶</span>Play animation</button>
 </main>
 <script src="sound.js"></script>
 <script src="flight.js"></script>

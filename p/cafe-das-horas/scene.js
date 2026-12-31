@@ -2,6 +2,17 @@ const $ = id => document.getElementById(id)
 const room = $('room')
 const params = new URLSearchParams(location.search)
 const reduced = matchMedia('(prefers-reduced-motion: reduce)')
+const mobile = matchMedia('(pointer: coarse)')
+const motionButton = $('motion')
+let playRequested=false
+const stillMode=()=>reduced.matches&&!playRequested
+function syncMotion(){
+ motionButton.hidden=!reduced.matches
+ motionButton.innerHTML=playRequested
+  ? '<span aria-hidden="true">Ⅱ</span>Show stills'
+  : '<span aria-hidden="true">▶</span>Play animation'
+}
+syncMotion()
 const clamp = x => Math.max(0, Math.min(1,x))
 const ease = x => clamp(x)**2*(3-2*clamp(x))
 const pose = (id,value) => $(id).setAttribute('transform',value)
@@ -11,10 +22,15 @@ const repeat = (n,fn) => Array.from({length:n},(_,i)=>fn(i)).join('')
 $('ticks').innerHTML=repeat(12,i=>`<path transform="rotate(${i*30})" d="M-2-60h4v${i%3?7:13}h-4Z"/>`)
 $('rays').innerHTML=repeat(40,i=>`<path transform="rotate(${i*9})" fill="var(--${i%3?'gold':'ink'})" d="M-3 -124L1 -${i%2?174:217} 3 -124Z"/>`)
 $('plumes').innerHTML=repeat(19,i=>`<g transform="rotate(${i*5-45} 1250 284)"><path class="ink" d="M1250 284Q1210 49 1250 26Q1300 55 1250 284"/><path class="cream" d="M1250 272Q1220 62 1250 34Q1280 59 1250 272"/><path class="gold" d="M1250 257Q1232 67 1250 49Q1275 78 1250 257"/></g>`)
-$('tiles').innerHTML=repeat(20,j=>repeat(36,i=>{
- const x=(i-14)*170+(j%2)*85,y=768+j*58
- return `<path fill="var(--red)" d="M${x} ${y}l85 29-85 29-85-29Z"/><path fill="var(--shade)" d="M${x} ${y+13}l42 16-42 16-42-16Z"/>`
-}))
+// Keep the tiled floor in two paint operations instead of 1,440 DOM nodes.
+const tilePaths=repeat(2,layer=>{
+ const d=repeat(20,j=>repeat(36,i=>{
+  const x=(i-14)*170+(j%2)*85,y=768+j*58
+  return layer?`M${x} ${y+13}l42 16-42 16-42-16Z`:`M${x} ${y}l85 29-85 29-85-29Z`
+ }))
+ return `<path fill="var(--${layer?'shade':'red'})" d="${d}"/>`
+})
+$('tiles').innerHTML=tilePaths
 draw('script',repeat(6,i=>'M'+(565+16*i)+' '+(587+12*i)+repeat(i===5?4:9,j=>'q4 -'+(5+(i*j)%8)+' 6 -2t6 -1')))
 $('steam').innerHTML=repeat(3,()=>'<path stroke-width="3"/>')
 const rand=i=>Math.abs(Math.sin(i*173.7+2.3)*4321)%1
@@ -187,7 +203,7 @@ function updateWindow(t,still){
  pose('sash',`translate(1040 0) scale(${1-sash*.9} 1) translate(-1040 0)`)
 }
 activate('coffee',()=>{
- released=reduced.matches&&released===Infinity?-100:reduced.matches?Infinity:now()
+ released=stillMode()&&released===Infinity?-100:stillMode()?Infinity:now()
  china()
  wings()
 })
@@ -222,14 +238,14 @@ function activate(id,fn){
  }
 }
 activate('clock',()=>{
- if(reduced.matches){manual=!manual;action=null;return}
+ if(stillMode()){manual=!manual;action=null;return}
  if(preview){preview.exit??=now();return}
  action=null
  preview={start:now(),h:hourOf(new Date())}
 })
 activate('notebook',()=>{
  if(preview||hourOf(new Date())<.05)return
- if(reduced.matches){action=action?null:now();return}
+ if(stillMode()){action=action?null:now();return}
  if(action===null)action=now()
 })
 addEventListener('keydown',e=>{
@@ -238,14 +254,18 @@ addEventListener('keydown',e=>{
   else reset()
  }
 })
-reduced.addEventListener('change',reset)
+reduced.addEventListener('change',()=>{
+ playRequested=false
+ syncMotion()
+ reset()
+})
 const midnight=s=>ease(s/40)*ease((180-s)/40)
 function frame(ms){
  if(document.hidden)return
  animation=requestAnimationFrame(frame)
- if(ms-last<(reduced.matches?100:32))return
+ if(ms-last<(stillMode()?100:mobile.matches?40:32))return
  last=ms
- const t=ms/1000,date=new Date(),local=hourOf(date),still=reduced.matches
+ const t=ms/1000,date=new Date(),local=hourOf(date),still=stillMode()
  const age=t-start
  updateWindow(t,still)
  if(voyage(t,still)){

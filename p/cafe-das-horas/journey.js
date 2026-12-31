@@ -1,13 +1,18 @@
 // A continuous trip, in seconds. Coordinates are centered on the vanishing point.
 function makeJourney(){
- const screen=$('beyond'),ctx=screen.getContext('2d'),toggle=$('depart')
+ const screen=$('beyond'),toggle=$('depart')
+ const output=screen.getContext('2d')
+ const layer=document.createElement('canvas')
+ let ctx=output
  const {sin,cos,PI,pow,abs}=Math,turn=PI*2
  const ink='#100c32',gold='#ffbb53',ivory='#fff4c9',rose='#ff5066',sea='#13cac4'
  let w,h,unit
  function size(){
-  const ratio=Math.min(2,devicePixelRatio,2000/innerWidth)
+  const budget=mobile.matches?540000:4000000
+  const ratio=Math.min(2,devicePixelRatio,2000/innerWidth,Math.sqrt(budget/(innerWidth*innerHeight)))
   delete screen.dataset.page
   screen.width=innerWidth*ratio;screen.height=innerHeight*ratio
+  if(mobile.matches){layer.width=screen.width;layer.height=screen.height}
   unit=Math.min(screen.height/1000,screen.width/860)
   w=screen.width/unit/2;h=screen.height/unit/2
  }
@@ -1109,12 +1114,31 @@ function makeJourney(){
   reset();events={}
  }
  function leave(){
-  if(reduced.matches||frozen)finish()
+  if(stillMode()||frozen)finish()
   else leaving??=now()
+ }
+ // A still frame is intentional until the viewer explicitly opts into motion.
+ motionButton.onclick=()=>{
+  playRequested=!playRequested
+  syncMotion()
+  if(began===null){
+   reset()
+   start=now()
+   due=start+beat
+  }else if(playRequested){
+   // Resume the selected scene rather than skipping ahead by the idle time.
+   began=now()-(page*beat+transition)
+   leaving=null
+  }else{
+   if(leaving!==null){finish();return}
+   page=Math.max(0,lastCue)
+   delete screen.dataset.page
+  }
+  events={}
  }
  toggle.onclick=()=>began===null?begin():leave()
  screen.onclick=()=>{
-  if(reduced.matches&&page<route.length-1){page++;return}
+  if(stillMode()&&page<route.length-1){page++;return}
   leave()
  }
  addEventListener('keydown',e=>{
@@ -1122,8 +1146,8 @@ function makeJourney(){
   if(e.key.toLowerCase()==='d')toggle.click()
   if(began===null)return
   if(e.key==='Escape')leave()
-  if(reduced.matches&&e.key==='ArrowRight')screen.onclick()
-  if(reduced.matches&&e.key==='ArrowLeft')page=Math.max(0,page-1)
+  if(stillMode()&&e.key==='ArrowRight')screen.onclick()
+  if(stillMode()&&e.key==='ArrowLeft')page=Math.max(0,page-1)
  })
  reduced.addEventListener('change',()=>{if(began!==null)finish()})
  let hiddenAt
@@ -1192,7 +1216,14 @@ function makeJourney(){
    end()
    cut(drawWorld,blend)
   }
-  drawWorld(local)
+  // Composite a single bitmap through the moving mask on mobile. Applying
+  // a complex clip separately to every line of an engraving can stall a GPU.
+  if(mobile.matches&&(entering<1||leavingRoom<1||local<transition)){
+   ctx=layer.getContext('2d')
+   ctx.setTransform(unit,0,0,unit,layer.width/2,layer.height/2)
+   try{drawWorld(local)}finally{ctx=output}
+   ctx.drawImage(layer,-w,-h,2*w,2*h)
+  }else drawWorld(local)
   ctx.restore()
   return entering===1&&leavingRoom===1
  }
