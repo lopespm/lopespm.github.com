@@ -4,10 +4,10 @@ const params = new URLSearchParams(location.search)
 const reduced = matchMedia('(prefers-reduced-motion: reduce)')
 const mobile = matchMedia('(pointer: coarse)')
 const motionButton = $('motion')
-let playRequested=false
-const stillMode=()=>reduced.matches&&!playRequested
+let playRequested=params.get('motion')!=='off'
+const stillMode=()=>!playRequested
 function syncMotion(){
- motionButton.hidden=!reduced.matches
+ motionButton.hidden=!reduced.matches&&params.get('motion')!=='off'&&playRequested
  motionButton.innerHTML=playRequested
   ? '<span aria-hidden="true">Ⅱ</span>Show stills'
   : '<span aria-hidden="true">▶</span>Play animation'
@@ -254,11 +254,7 @@ addEventListener('keydown',e=>{
   else reset()
  }
 })
-reduced.addEventListener('change',()=>{
- playRequested=false
- syncMotion()
- reset()
-})
+reduced.addEventListener('change',syncMotion)
 const midnight=s=>ease(s/40)*ease((180-s)/40)
 function frame(ms){
  if(document.hidden)return

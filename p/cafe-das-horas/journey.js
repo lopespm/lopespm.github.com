@@ -1117,7 +1117,7 @@ function makeJourney(){
   if(stillMode()||frozen)finish()
   else leaving??=now()
  }
- // A still frame is intentional until the viewer explicitly opts into motion.
+ // Only the motion control changes playback mode during a visit.
  motionButton.onclick=()=>{
   playRequested=!playRequested
   syncMotion()
@@ -1136,7 +1136,10 @@ function makeJourney(){
   }
   events={}
  }
- toggle.onclick=()=>began===null?begin():leave()
+ toggle.onclick=()=>{
+  if(began!==null){leave();return}
+  begin()
+ }
  screen.onclick=()=>{
   if(stillMode()&&page<route.length-1){page++;return}
   leave()
@@ -1149,7 +1152,6 @@ function makeJourney(){
   if(stillMode()&&e.key==='ArrowRight')screen.onclick()
   if(stillMode()&&e.key==='ArrowLeft')page=Math.max(0,page-1)
  })
- reduced.addEventListener('change',()=>{if(began!==null)finish()})
  let hiddenAt
  document.addEventListener('visibilitychange',()=>{
   if(document.hidden)hiddenAt=now()
