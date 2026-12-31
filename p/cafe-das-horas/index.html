@@ -1,0 +1,332 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>O Café das Horas — An Interactive Dream with Fernando Pessoa</title>
+<meta name="description" content="Step into a Lisbon café with Fernando Pessoa and drift through 13 animated dreams inspired by the art of Almada Negreiros and Amadeo de Souza-Cardoso.">
+<meta name="robots" content="max-image-preview:large">
+<meta name="theme-color" content="#240e1a">
+<link rel="icon" type="image/svg+xml" href="icon.svg">
+<link rel="canonical" href="./">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="O Café das Horas">
+<meta property="og:title" content="O Café das Horas — An Interactive Dream with Fernando Pessoa">
+<meta property="og:description" content="A window opens in Lisbon. Follow Fernando Pessoa through 13 animated dreams, from a flying tram to a whale carrying a city.">
+<meta property="og:url" content="./">
+<meta property="og:image" content="share.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Fernando Pessoa in a black hat and round glasses, writing in a red Lisbon café beside the title O Café das Horas.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="O Café das Horas — An Interactive Dream with Fernando Pessoa">
+<meta name="twitter:description" content="A window opens in Lisbon. Follow Fernando Pessoa through 13 animated dreams, from a flying tram to a whale carrying a city.">
+<meta name="twitter:image" content="share.jpg">
+<meta name="twitter:image:alt" content="Fernando Pessoa in a black hat and round glasses, writing in a red Lisbon café beside the title O Café das Horas.">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "VisualArtwork",
+  "name": "O Café das Horas",
+  "artform": "Interactive animation",
+  "inLanguage": "en",
+  "url": "./",
+  "image": "share.jpg",
+  "description": "An interactive journey through 13 dream worlds inspired by Portuguese modernism, beginning with Fernando Pessoa writing in a Lisbon café.",
+  "about": {"@type": "Person", "name": "Fernando Pessoa"},
+  "contentLocation": {"@type": "City", "name": "Lisbon"}
+}
+</script>
+<noscript><style>
+body{overflow:auto!important;color:#fff0cd;font:1.15rem/1.6 Georgia,serif}
+#room,canvas,button{display:none}
+body .intro{position:static;width:auto;height:auto;overflow:visible;clip-path:none;max-width:48rem;margin:auto;padding:2rem}
+.intro img{width:100%;height:auto}
+</style></noscript>
+<style>
+body{margin:0;background:#310f1a;overflow:hidden}
+#room,canvas{position:fixed;inset:0;width:100%;height:100%}
+canvas{pointer-events:none;mix-blend-mode:overlay;opacity:.27}
+[role=button],button{cursor:pointer;outline:none}
+.hit{fill:transparent}
+[role=button]:hover .hit{fill:#fff4af12}
+[role=button]:focus-visible .hit{stroke:#fff;stroke-width:4;stroke-dasharray:6 4}
+button{position:fixed;bottom:14px;right:14px;border:0;background:#120d16a1;color:#ffedc8;border-radius:50%;width:44px;height:44px}
+button:focus-visible{outline:3px solid white}
+[aria-pressed=true] #mute,[aria-pressed=false] #waves{display:none}
+.ink{fill:var(--ink)}.cream{fill:var(--cream)}.gold{fill:var(--gold)}.detail{opacity:var(--awake)}
+.dream{opacity:var(--dream)}
+#beyond{opacity:1;mix-blend-mode:normal;display:none}
+#depart{right:66px}
+#depart:hover,button:hover{background:#71301be6}
+#depart[aria-pressed=true] svg{transform:rotate(90deg)}
+.intro{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+</style>
+</head>
+<body>
+<main>
+<header class="intro">
+<h1 lang="pt">O Café das Horas</h1>
+<noscript><img src="share.jpg" alt="Fernando Pessoa writing in a Lisbon café" width="1200" height="630"></noscript>
+<p>Fernando Pessoa pauses over his notebook in a Lisbon café. Beyond the window, a tram crosses the sky and a whale carries the city under the sea.</p>
+<p>This interactive painting unfolds across 13 animated dreams. The red planes of light draw on Almada Negreiros, and the birds in ink and gold on Amadeo de Souza-Cardoso.</p>
+<noscript><p>Enable JavaScript to experience the animation and optional sound.</p></noscript>
+</header>
+<svg id="room" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 1000" aria-label="O Café das Horas. A writer sits beside an arched window overlooking Lisbon.">
+<defs>
+<linearGradient id="velvet" x2=".8" y2=".5"><stop stop-color="#161931"/><stop offset=".34" stop-color="#060811"/><stop offset=".73" stop-color="#080815"/><stop offset="1" stop-color="#18243d"/></linearGradient>
+<linearGradient id="flesh"><stop stop-color="var(--rust)"/><stop offset=".55" stop-color="var(--skin)"/><stop offset="1" stop-color="var(--lightSkin)"/></linearGradient>
+<linearGradient id="air" x2="0" y2="1"><stop stop-color="var(--sky)"/><stop offset=".55" stop-color="var(--river)"/><stop offset=".8" stop-color="var(--lights)"/></linearGradient>
+<linearGradient id="glass" x2=".4" y2=".95"><stop stop-color="#fff3ba" stop-opacity=".45"/><stop offset="1" stop-color="#fff1cd" stop-opacity="0"/></linearGradient>
+<linearGradient id="wine" x2="0" y2="1"><stop stop-color="var(--shade)"/><stop offset=".56" stop-color="var(--red)"/><stop offset="1" stop-color="var(--orange)"/></linearGradient>
+<radialGradient id="halo"><stop stop-color="#ffce71" stop-opacity=".58"/><stop offset="1" stop-color="#ffc346" stop-opacity="0"/></radialGradient>
+<radialGradient id="edge"><stop offset=".51" stop-opacity="0"/><stop offset="1" stop-color="#140314" stop-opacity=".56"/></radialGradient>
+<filter id="soft"><feGaussianBlur stdDeviation="3"/></filter>
+<g id="lamp">
+<path d="M-3 -900H3V0H-3" class="ink"/>
+<circle r="175" cy="70" fill="url(#halo)"/>
+<path d="M-12 0H12L16 32H-16Z" class="ink"/>
+<path d="M-19 26H19Q21 39 48 59C85 87 49 130 0 130S-85 87-48 59Q-21 39-19 26" fill="var(--cream)"/>
+<path d="M-19 26Q-11 45-36 66T-16 128Q-80 104-48 59Z" fill="#ce6728" opacity=".55"/>
+<path class="ink" d="M-26 24H26V31H-26ZM-62 87H62V92H-62ZM-17 127H17L0 144Z"/>
+</g>
+
+<linearGradient id="mahogany" x2=".28" y2="1"><stop stop-color="#240815"/><stop offset=".69" stop-color="#5a101a"/><stop offset="1" stop-color="#7c2428"/></linearGradient>
+<linearGradient id="cheek"><stop stop-color="#8f4935"/><stop offset=".6" stop-color="#c57852"/><stop offset="1" stop-color="#efac78"/></linearGradient>
+<linearGradient id="shirt" x2=".87" y2=".3"><stop stop-color="#516890"/><stop offset=".75" stop-color="#e6ebeb"/><stop offset="1" stop-color="#fff6e3"/></linearGradient>
+<pattern id="wood" width="38" height="172" patternUnits="userSpaceOnUse">
+<rect width="38" height="172" fill="var(--wood)"/>
+<path stroke="#210f19" stroke-width="1.6" fill="none" d="M3 0q5 38 0 77T3 172M9 0C18 40 0 72 9 112Q14 137 9 172M15 0C25 55 5 64 18 115L15 172M22 0C32 45 8 90 23 107S19 150 22 172M29 0C33 51 9 94 30 103L28 172M35 0V172M31 76q-9 20 0 24Z"/>
+</pattern>
+<pattern id="railwood" href="#wood" patternTransform="rotate(90)"/><clipPath id="arch"><path d="M1040 553V246a210 210 0 0 1 420 0V553Z"/></clipPath>
+<pattern id="windows" width="38" height="46" patternUnits="userSpaceOnUse"><path fill="var(--lights)" d="M7 5h10v20H7zM26 5h5v20h-5z"/></pattern>
+<g id="borderBird" class="ink"><path d="M0 0l-10 162 25-97Q55 4 17 2L58-5Q3-20 0 0M5 80l-6 136 4 4 5-140M13 68l8 115 3 2-9-120"/><path class="gold" d="M4 13Q36 11 8 78Z"/><circle cx="13" cy="-4" r="3" fill="white"/></g>
+</defs>
+<g id="back"><g id="wall">
+<path fill="var(--wall)" d="M-2000-2000H3600V800H-2000Z"/>
+<path fill="url(#wine)" class="detail" d="M-2000 -160H3600V760H-2000Z"/>
+<path fill="var(--orange)" id="sun"/>
+<g opacity=".66" class="detail">
+<path fill="var(--red)" d="M-300 62H834V394H-300ZM640 0H989V496H640Z"/>
+<path fill="var(--wall)" d="M0 -500H234V878H0ZM414 -500H556V510H414ZM867 -500H971V878H867Z"/>
+<path fill="var(--light)" d="M48 174H232V388H48ZM364 267H779V395H364ZM496 76H642V310H496Z"/>
+<path fill="var(--shade)" d="M0 -500H989V74H0ZM812 73H953V274H812Z"/>
+<path stroke="var(--gold)" fill="none" stroke-width="2" d="M232 -80V390H416V-100M552 -100V390H866V-90"/>
+</g>
+<path fill="var(--wall)" d="M-2000 405H3600V426H-2000ZM-2000 460H3600V480H-2000ZM161-800H193V780H161ZM477-800H502V745H477ZM909-800H954V760H909Z"/>
+<path class="detail" stroke="var(--trim)" stroke-width="4" fill="none" d="M-2000 391H160V-800M202-800V390H467V-800M513-800V390H898V-800M965-800V390H1520V-800M1534-800V390H3600M-2000 453H3600M-2000 727H3600"/>
+<path fill="var(--shade)" opacity=".55" class="panel" d="M-2000 481H3600V738H-2000ZM-2000-2000H3600V38H-2000Z"/>
+<path fill="var(--ink)" opacity=".7" d="M-2000 741H3600V773H-2000Z"/>
+</g>
+<g class="detail">
+<path fill="#f35c11" d="M259 451H963V751H259Z"/>
+<path fill="#ff8b18" d="M329 472H715V711H329ZM728 430H931V638H728Z"/>
+<path fill="#730c13" opacity=".54" d="M-500 646H472V755H-500ZM847 0H908V755H847Z"/>
+<path fill="#fca827" opacity=".6" d="M818 651H1005V752H818Z"/>
+<path fill="#230916" opacity=".43" d="M-650 386H1600V398H-650ZM-650 412H1600V428H-650ZM210 -500H227V754H210ZM939 -500H951V754H939Z"/>
+</g>
+<g id="window" >
+<path d="M1009 577V244a241 241 0 0 1 482 0V577Z" fill="var(--shade)" stroke="var(--trim)" stroke-width="5"/>
+<g clip-path="url(#arch)">
+<rect x="1039" width="422" height="555" class="cream"/><rect x="1039" width="422" height="555" fill="url(#air)" class="detail"/>
+<g class="detail">
+<g id="distance">
+<circle cx="1330" cy="177" r="151" fill="url(#halo)"/>
+<circle cx="1330" cy="177" r="54" class="cream"/><circle id="moon" cx="1350" cy="161" r="54" fill="var(--sky)"/>
+<g id="stars" class="cream"></g>
+<path fill="var(--hills)" opacity=".6" d="M900 323L1040 270 1190 332 1278 311 1376 325 1550 240V410H900Z"/>
+<path fill="var(--river)" d="M900 339H1550V560H900Z"/>
+<g id="ripples" fill="var(--lights)"></g>
+<g id="sail"><path class="ink" d="M-25 0H25L14 6H-15ZM0 0V-56H2V0Z"/><path class="cream" d="M-4-48Q-10-25-24-7L-4-4ZM4-37L21-10 4-5Z"/></g>
+</g>
+<g id="city">
+<path fill="var(--hills)" d="M920 470V350L1090 310V264H1097Q1099 231 1124 227V214H1129V196H1132V214H1137V227Q1163 233 1164 264H1172V312L1236 333V470Z"/>
+<path fill="var(--lights)" d="M1133 228Q1154 247 1150 261H1162Q1161 234 1133 228M1150 269H1165V323H1150ZM1090 264H1173V267H1090Z"/>
+<path fill="url(#windows)" d="M1097 269H1154V310H1097Z"/>
+<g id="roofs"></g>
+</g>
+<path fill="none" stroke="var(--shade)" stroke-width="1.7" d="M1000 157Q1210 307 1500 242M1010 304L1480 193M1394 215v51"/>
+<g id="swifts" class="ink"></g>
+<path class="ink" d="M1030 545H1470V554H1030Z"/><g id="tram"><path class="ink" d="M24 0H48V15H24ZM123 0H147V15H123Z"/><path class="ink" d="M0 0H181V-87H0ZM-4-90H186L169-100H15ZM82-100L90-118 142-207 139-207 86-124 78-100Z"/><path fill="#f3a133" d="M4-84H177V-3H4Z"/><path fill="var(--shade)" d="M9-78H38V-40H9ZM42-78H71V-40H42ZM75-78H105V-40H75ZM109-78H138V-40H109ZM142-78H171V-40H142Z"/><path fill="var(--shade)" d="M4-36H178V-31H4Z"/><circle cx="164" cy="-19" r="7" class="cream"/></g>
+<path fill="url(#glass)" d="M1020 0H1260L1070 560H1020ZM1400 0H1450L1270 560H1220Z"/>
+<path id="reflection" fill="#ffffdf" d="M1100 0h44l-156 550h-33Z"/>
+</g>
+<path id="rain" fill="none" stroke="#fff1cd" stroke-width="1.5"/><g id="sash"><path fill="var(--shade)" d="M1240 0h21v560h-21zM1030 277h450v16H1030Z"/>
+<path fill="var(--trim)" d="M1261 37h4v516h-4zM1040 293h420v4h-420Z"/></g>
+</g>
+<path fill="var(--shade)" d="M980 550h540v39H980Z"/><path fill="var(--trim)" d="M980 550h540l-37 10H980Z"/>
+<g class="dream" id="plumes"></g>
+
+</g>
+<g id="clock" tabindex="0" role="button" aria-label="Preview a day and midnight. Activate again to return">
+<circle r="88" cy="9" fill="var(--shade)"/><circle r="82" class="ink" stroke="var(--gold)" stroke-width="4"/>
+<circle r="70" class="cream"/><circle r="63" stroke="var(--gold)" fill="none"/>
+<g id="ticks" class="ink"></g>
+<path id="hours" class="ink" d="M0-42L5-16 2 10H-3L-5-16Z"/>
+<path id="minutes" class="ink" d="M0-56L3 13H-3Z"/><circle r="5" class="gold"/>
+<circle class="hit" r="92"/>
+</g>
+<g id="floor">
+<path fill="var(--orange)" d="M-2000 768H3600V3000H-2000Z"/>
+<g id="tiles" stroke="var(--trim)" stroke-width="2"></g>
+<path id="shadow" fill="var(--shade)" opacity=".77"/>
+</g>
+</g><g id="subject"><g id="chair" transform="translate(0 8)">
+<path fill="url(#wood)" d="M303 880V374Q297 317 357 317H510V350H357Q337 350 339 386V880ZM366 339h24v388h-24zM317 686h395v53H317zM407 726h32v211h-32z"/>
+<path fill="#170c1c" opacity=".78" d="M-190 818L753 874 905 970 350 911Z"/>
+<path fill="url(#velvet)" d="M414 607L774 674Q850 698 801 774L635 922 579 887 688 746 459 730Z"/>
+<path fill="#121832" d="M794 733L704 767 591 894 629 908Z"/>
+<path d="M595 867Q553 900 573 935L606 949 614 941Q684 987 730 973Q732 944 672 923L627 872Z" class="ink"/>
+<path fill="#20375a" d="M595 868Q558 907 605 925L653 904 619 869Z"/>
+<path fill="url(#velvet)" d="M452 684Q480 740 584 771L681 925 740 914 659 703Z"/>
+<path fill="var(--lapel)" d="M581 767L640 748 680 902Z"/>
+<path class="cream" d="M665 894L733 889 741 933 688 923Z"/>
+<path class="ink" d="M650 902L708 928Q732 916 741 914Q823 933 834 992Q813 1006 770 984L653 944Z"/>
+<path fill="#182949" d="M646 902L712 930 746 973 655 946Z"/>
+<path stroke="#486490" fill="none" d="M748 923Q812 951 821 980M676 923L694 941"/>
+</g>
+<g id="table">
+<path fill="url(#wood)" d="M250 551h42v355h-42zM422 695h53v282h-53zM1105 688h53v276h-53zM1000 609h32v279h-32z"/>
+<path fill="url(#railwood)" d="M443 699H1152V752H443Z"/><path fill="var(--shade)" d="M411 716h738v15H411ZM456 740h21v236h-21zM1142 734h19v232h-19z"/>
+<path fill="var(--table)" stroke="var(--ink)" stroke-width="3" d="M208 511L1039 502 1189 701 416 712Z"/><path class="detail" fill="url(#mahogany)" d="M208 511L1039 502 1189 701 416 712Z"/>
+<path fill="var(--wood)" d="M208 511L416 712 1189 701v22l-773 12-208-204Z"/>
+<path fill="var(--trim)" d="M210 512L416 709 1189 699v4L415 714Z"/>
+<path id="pool" fill="var(--light)" d="M952 507L1040 503 1186 698 947 702Z"/>
+<path class="detail" fill="var(--shade)" d="M252 550L614 628 912 565 710 521Z"/><path stroke="#fec6a9" opacity=".57" fill="none" stroke-width="1.6" d="M245 548Q631 631 1148 645"/>
+</g>
+<g id="rays" class="dream" transform="translate(639 248)"></g><g id="writer" class="ink">
+<g id="coat">
+<path fill="url(#velvet)" fill-rule="evenodd" d="M549 285C504 322 459 320 422 362L300 496Q247 555 311 562L541 585 575 530 723 521 886 557Q1000 545 931 486L761 355Q728 322 650 308Z M462 435L385 494 453 502Z M736 441L690 508 849 499Z"/>
+<path fill="var(--lapel)" opacity=".21" d="M300 501L442 347 336 498 509 540 285 526ZM546 285L470 343 526 369 499 383 661 524ZM687 522L729 388 710 375 729 341 656 310Z"/>
+<path fill="var(--blue)" opacity=".3" d="M462 433L476 510 453 509ZM690 508L739 427 787 449 739 439ZM526 368L668 517 505 378Z"/>
+<path class="cream" d="M530 295L644 313Q730 412 657 518Z"/><path fill="url(#shirt)" d="M538 300L647 316Q705 424 657 518Z"/>
+<path fill="var(--blue)" d="M527 293L605 354 604 405ZM635 376L676 495 649 382Z"/>
+<path class="cream" d="M537 278L613 340 603 394 552 339ZM637 300L676 362 628 344Z"/>
+<path d="M578 329L617 347 656 325 664 373 620 355 585 366Z"/>
+<path fill="var(--lapel)" d="M612 347L627 344 627 359 614 359Z"/>
+<g id="portrait"><g transform="translate(584 315) scale(.9 1.04) translate(-584 -315)">
+<path fill="url(#cheek)" d="M538 281L554 194 563 151 695 171 705 226 685 267 669 314Q666 331 647 328L618 323 611 338Z"/>
+<path fill="var(--rust)" d="M539 281L552 209 589 235 592 278 620 323 610 335Z"/>
+<path fill="#471926" opacity=".49" d="M555 218L571 261 611 307 649 329 623 321 605 331 551 278Z"/>
+<path fill="var(--lightSkin)" opacity=".42" d="M617 196L705 222 684 268 666 321 649 324 618 274 649 251Z"/>
+<path fill="#9c442a" opacity=".5" d="M594 242L647 262 618 275 639 306 594 274Z"/>
+<path d="M549 246L534 164 603 181 591 241 581 235 571 256Z"/>
+<path fill="url(#flesh)" d="M581 240C556 198 542 230 565 258Q587 277 586 245Z"/>
+<path d="M559 234Q567 221 578 249L568 244 571 255ZM609 212Q627 203 655 225L652 230ZM675 230Q691 216 700 230L675 236Z"/>
+<g id="eyes">
+<path fill="#fff3db" d="M613 235Q630 224 646 242Q627 249 613 235M672 246Q685 235 694 249Q677 253 672 246Z"/>
+<g id="gaze"><circle cx="634" cy="238" r="5"/><circle cx="685" cy="246" r="4"/></g>
+<path d="M611 234Q631 220 648 243Q631 228 611 234M671 246Q687 231 695 249Q685 239 671 246"/>
+</g>
+<path fill="var(--skin)" d="M659 237L671 278 653 275Z"/>
+<path fill="var(--rust)" d="M661 241L669 277 664 280 650 274 666 275Z"/>
+<path d="M670 295L658 282Q650 282 638 294L655 290ZM642 300L669 299 658 302Z"/>
+<g stroke="var(--cream)" stroke-width="2.6" fill="none"><ellipse cx="631" cy="243" rx="25" ry="20"/><ellipse cx="687" cy="251" rx="19" ry="18"/><path d="M656 244Q661 239 668 246M606 239L573 225"/></g>
+<path fill="url(#glass)" d="M609 239Q627 215 651 236L617 255ZM672 247Q678 231 700 240L678 265Z"/>
+<g transform="translate(621 193) scale(.77 .76) translate(-621 -193)"><path d="M465 150Q488 147 520 146L555 60Q560 45 579 48L691 65Q712 68 713 91L723 181 782 190Q750 228 656 208L527 184Q482 175 465 150"/>
+<path fill="url(#velvet)" d="M524 148L555 63Q559 48 581 51L692 66Q704 71 702 94L693 176Z"/>
+<path fill="#03040a" d="M530 125L720 157 723 182 520 148Z"/>
+<path fill="var(--lapel)" opacity=".52" d="M552 84L566 58 646 69 583 69ZM477 152L693 179 713 192Z"/>
+<path fill="var(--blue)" d="M469 149L616 160 523 149ZM694 65Q715 66 712 104L721 159 709 104Q711 76 694 65Z"/></g></g>
+</g>
+</g>
+<path fill="var(--blue)" d="M509 528l73 6-7 58-69-5ZM861 501Q904 478 926 552L874 562Z"/>
+<path class="cream" d="M529 529l48 7-5 50-54-4ZM858 506Q895 486 911 551L874 560Z"/>
+<path fill="none" stroke="var(--blue)" stroke-width="4" d="M541 570q-14-31 6-26t-6 26Z"/>
+</g>
+<g id="notebook" role="button" tabindex="0" aria-label="Invite the writer to dream">
+<path class="ink" d="M506 587L803 537 944 626 635 696Z" style="fill:#39203d"/>
+<path fill="var(--gold)" d="M526 586L808 545 926 618V628L642 680 526 593Z"/>
+<path fill="var(--page)" stroke="var(--ink)" stroke-width="2" d="M527 583Q624 552 670 566Q733 540 806 540L923 618Q844 621 778 647Q723 641 643 673Z"/>
+<path fill="var(--gold)" d="M670 566L778 647 761 640Z"/>
+<path id="script" stroke="var(--ink)" opacity=".55" fill="none" stroke-width="1.6"/>
+<path class="hit" d="M509 578L806 530 942 630 637 692Z"/>
+</g>
+<g pointer-events="none">
+<g fill="url(#flesh)" stroke="#652f22" stroke-width="1.25" stroke-linejoin="round">
+<g transform="translate(12 -3)"><path d="M862 511Q830 508 798 524L730 541Q727 551 746 549L784 544 727 569Q726 576 741 574L732 580Q730 590 754 582Q750 594 776 584L819 567 790 591Q790 601 808 593L846 562 882 550Q882 523 862 511Z"/>
+<path fill="none" d="M741 574L793 551M754 582L806 558M819 567L826 561"/>
+</g><g id="wrist">
+<path d="M550 544L598 520Q614 510 633 519L685 542 718 569Q720 579 702 577Q706 587 683 586Q684 596 660 594Q655 605 626 596L575 573 549 575Z"/>
+<path fill="none" d="M702 577Q660 567 633 552M683 586L637 572 618 559M660 594L618 581"/>
+<path class="ink" style="stroke:var(--gold);stroke-width:2.5" d="M561 471Q551 460 569 463L728 566 742 582 719 576Z"/>
+<path class="gold" stroke="none" d="M715 558L733 569 742 582 721 573ZM580 469l5 3-7 11-5-3Z"/>
+<path id="finger" fill="var(--lightSkin)" d="M599 536Q613 507 642 521L687 536 706 558Q707 571 692 564L674 551 641 546 624 557"/>
+</g>
+</g>
+<g id="morning" transform="translate(388 586) skewX(42) rotate(-5)">
+<path class="ink" d="M0 0h118v68H0Z"/><path class="cream" d="M0 0h114v63H0Z"/>
+<path class="ink" d="M6 4h102v3H6ZM6 10h73v9H6ZM6 24h102v2H6ZM6 30h32v24H6Z"/>
+<path stroke="var(--ink)" stroke-width="26" stroke-dasharray="2 3" d="M57 30v28M92 30v28"/>
+</g>
+<g transform="translate(975 605) skewX(-17) scale(.87 .83)" aria-label="Orpheu, número dois">
+<path d="M7 4L147 13 154 107 12 99Z" fill="#351024"/>
+<path d="M9 10L145 16 147 100 8 96Z" class="cream"/>
+<path d="M0 0H129L137 13V95H5Z" class="ink"/>
+<path class="cream" d="M5 83H127L136 9V91H5Z"/>
+<path d="M0 0H128V85H0Z" fill="#14111b"/>
+<text x="64" y="19" text-anchor="middle" fill="#fff5db" font-family="Georgia,serif" font-size="21" font-weight="bold" letter-spacing="1">ORPHEU</text>
+<path d="M35 44C32 19 95 14 92 42Q90 57 51 71H94L89 79H32C51 58 76 49 69 34Q64 24 52 33Q59 50 42 50Z" fill="#fff5db"/>
+</g>
+<g id="coffee" pointer-events="auto" tabindex="0" role="button" aria-label="Release the paper birds"><ellipse class="hit" cx="1009" cy="550" rx="93" ry="62"/>
+<ellipse cx="992" cy="590" rx="100" ry="19" fill="var(--shade)"/>
+<ellipse cx="1009" cy="582" rx="83" ry="18" class="cream" stroke="var(--ink)" stroke-width="3"/>
+<ellipse cx="1009" cy="580" rx="67" ry="12" stroke="var(--gold)" fill="none" stroke-width="2"/>
+<path class="cream" stroke="var(--ink)" stroke-width="3" d="M956 528Q965 591 1008 587Q1054 590 1061 528Z"/><path fill="#290f17" class="detail" d="M956 528Q965 591 1008 587L1015 535Z"/>
+<path fill="var(--blue)" d="M962 536Q971 580 1002 585L991 540Z"/>
+<ellipse cx="1009" cy="528" rx="52" ry="11" class="cream" stroke="var(--ink)" stroke-width="3"/>
+<ellipse cx="1009" cy="530" rx="46" ry="7" class="ink"/>
+</g>
+<g id="steam" fill="none" stroke="var(--cream)" stroke-linecap="round"></g>
+<path id="scratch" fill="none" stroke="var(--ink)" stroke-width="2"/>
+<defs>
+<path id="guide" d="M742 582C805 572 797 618 862 589S937 557 949 523C961 489 921 466 961 447"/>
+<mask id="reveal" maskUnits="userSpaceOnUse" x="730" y="426" width="270" height="210"><use href="#guide" stroke="white" fill="none" stroke-width="30" id="brush"/></mask>
+</defs>
+<path class="ink" stroke="var(--gold)" stroke-width="1" mask="url(#reveal)" d="M742 582C805 568 797 617 862 588S936 556 946 523C956 489 909 463 961 442L961 452C933 465 967 488 952 524C940 559 928 559 862 590S803 574 742 582"/>
+<g id="bird" class="ink" stroke="var(--gold)" stroke-width="2">
+<path d="M971 498l10 32h2l-9-33M986 501l12 29h2l-11-29"/>
+<path d="M954 444Q975 435 968 463C964 481 998 486 1027 486L1095 450 1030 504Q913 550 954 444"/>
+<path class="gold" d="M969 474Q985 490 1020 490Q979 506 969 474"/>
+<g id="head"><path d="M941 453Q952 420 974 442L1008 450 973 454Q957 472 941 453"/><circle class="gold" cx="964" cy="445" r="3"/></g>
+</g>
+<path d="M969 552C917 571 909 497 951 511Q971 519 969 552Z" fill="none" stroke="var(--cream)" stroke-width="10"/>
+<path d="M969 552C917 571 909 497 951 511Q971 519 969 552Z" fill="none" stroke="var(--gold)" stroke-width="3"/>
+<path d="M957 528C960 545 1055 545 1061 528Q1052 552 1009 550Q968 550 957 528" class="cream"/>
+<path id="trace" class="gold" d="M745 586q29-10 45 4Z"/>
+<g class="dream"><use href="#borderBird" id="leftBird"/><use href="#borderBird" id="rightBird"/></g>
+</g>
+</g>
+<g id="street" role="button" aria-label="Open the café window to start the dream, or close it to cancel" aria-pressed="false" tabindex="0"><path class="hit" d="M1040 466V246A210 210 0 0 1 1460 246V466Z"/></g>
+<g pointer-events="none" class="detail">
+<path id="twilight" d="M-200 -760H1800V1710H-200Z" fill="url(#edge)"/>
+<path id="shaft" fill="url(#glass)" d="M1160 -100L1470 -100 702 775 415 721Z"/>
+<ellipse id="warm" cx="747" cy="571" rx="340" ry="172" fill="url(#halo)"/>
+</g>
+<g id="flight" pointer-events="none"></g>
+<g id="front" class="detail" pointer-events="none">
+<g id="pendant"><use href="#lamp" transform="translate(239 64) scale(1.14)"/></g>
+<use href="#lamp" transform="translate(1530 102) scale(.7)"/>
+<g id="balcony" transform="translate(-67 70)" filter="url(#soft)" class="ink">
+<path fill-rule="evenodd" d="M-400 1240V854Q-43 513 291 795L387 1140Z M-235 1080V804Q-18 645 239 813L319 1080Z"/>
+<path fill="none" stroke="#812720" stroke-width="9" d="M-200 740Q37 580 273 798L356 1110"/>
+<path d="M88 709L190 1130H227L124 710ZM161 722L250 1100H288L201 746Z"/>
+<ellipse cx="1560" cy="882" rx="361" ry="173"/>
+<ellipse cx="1565" cy="853" rx="366" ry="159" fill="url(#wine)"/>
+<ellipse cx="1412" cy="793" rx="76" ry="15"/><path d="M1410 797Q1320 730 1359 678L1381 613 1379 555H1426L1420 614 1456 696Q1472 771 1410 797Z"/>
+<path fill="var(--gold)" d="M1382 625Q1345 733 1375 758L1369 694Z"/>
+</g>
+</g>
+</svg>
+<canvas id="beyond" aria-hidden="true"></canvas>
+<canvas id="grain" aria-hidden="true"></canvas>
+<button aria-label="Café sounds" aria-pressed="false"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 9h4l5-4v14l-5-4H3Z"/><path id="mute" d="M16 10l5 5m0-5-5 5"/><path id="waves" d="M16 8q4 4 0 8m3-11q7 7 0 14"/></svg></button>
+<button id="depart" title="Dream beyond the café (D)" aria-label="Dream beyond the café" aria-pressed="false"><svg width="26" height="22" viewBox="0 0 26 22" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M1 11Q13 -3 25 11Q13 25 1 11Z"/><circle cx="13" cy="11" r="4"/><path d="M13 1v3M5 3l2 3M21 3l-2 3"/></svg></button>
+</main>
+<script src="sound.js"></script>
+<script src="flight.js"></script>
+<script src="journey.js"></script>
+<script src="scene.js"></script>
+</body>
+</html>
